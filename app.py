@@ -167,23 +167,17 @@ def ask(question, retriever, llm, rag_prompt, oos_prompt):
 
 
 # ── API key setup ─────────────────────────────────────────────────────────────
+# ── API key setup ─────────────────────────────────────────────
 def load_api_keys():
-    try:
-        def load_api_keys():
-            if LLM_PROVIDER == "groq":
-                os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
-        s = UserSecretsClient()
-        if LLM_PROVIDER == "groq":
-            os.environ["GROQ_API_KEY"] = s.get_secret("GROQ_API_KEY")
-        elif LLM_PROVIDER == "gemini":
-            os.environ["GOOGLE_API_KEY"] = s.get_secret("GOOGLE_API_KEY")
-        else:
-            os.environ["OPENAI_API_KEY"] = s.get_secret("OPENAI_API_KEY")
-    except Exception:
-        pass  # Keys already in env (local dev)
+    if LLM_PROVIDER == "groq":
+        try:
+            os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+        except Exception:
+            if not os.environ.get("GROQ_API_KEY"):
+                st.error("GROQ_API_KEY is missing. Please configure it in Streamlit Secrets.")
+                st.stop()
 
 load_api_keys()
-
 # ── UI ────────────────────────────────────────────────────────────────────────
 st.title("🏢 Zyro Dynamics HR Help Desk")
 st.caption("Ask me anything about HR policies, leave, compensation, WFH, and more.")
