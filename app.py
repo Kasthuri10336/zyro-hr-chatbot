@@ -16,7 +16,7 @@ st.set_page_config(
 CORPUS_PATH     = "pdfs"
 EMBEDDING_MODEL = "sentence-transformers/all-mpnet-base-v2"
 LLM_PROVIDER    = "groq"
-LLM_MODEL       = "llama-3.3-70b-versatile"
+LLM_MODEL = "openai/gpt-oss-120b"
 CHUNK_SIZE      = 800
 CHUNK_OVERLAP   = 150
 RETRIEVER_K     = 6
