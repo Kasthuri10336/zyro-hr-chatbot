@@ -52,12 +52,14 @@ def build_pipeline():
     from langchain_core.output_parsers import StrOutputParser
 
     # Load documents
-    loader    = PyPDFDirectoryLoader(CORPUS_PATH)
+    loader = PyPDFDirectoryLoader(CORPUS_PATH)
     documents = loader.load()
+
+    # Debug PDF extraction
     for doc in documents:
-    if "02_Leave_Policy.pdf" in doc.metadata.get("source", ""):
-        print("PAGE:", doc.metadata.get("page"))
-        print(doc.page_content)
+        if "02_Leave_Policy.pdf" in doc.metadata.get("source", ""):
+            print("PAGE:", doc.metadata.get("page"))
+            print(doc.page_content)
     for doc in documents:
         doc.metadata["source_file"] = os.path.basename(
             doc.metadata.get("source", "")
