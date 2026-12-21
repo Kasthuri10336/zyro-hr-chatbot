@@ -55,6 +55,10 @@ def build_pipeline():
     loader    = PyPDFDirectoryLoader(CORPUS_PATH)
     documents = loader.load()
     for doc in documents:
+    if "02_Leave_Policy.pdf" in doc.metadata.get("source", ""):
+        print("PAGE:", doc.metadata.get("page"))
+        print(doc.page_content)
+    for doc in documents:
         doc.metadata["source_file"] = os.path.basename(
             doc.metadata.get("source", "")
         )
