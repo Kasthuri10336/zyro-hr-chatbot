@@ -19,7 +19,7 @@ LLM_PROVIDER    = "groq"
 LLM_MODEL       = "openai/gpt-oss-120b"
 CHUNK_SIZE      = 800
 CHUNK_OVERLAP   = 150
-RETRIEVER_K     = 6
+RETRIEVER_K     = 10
 MMR_FETCH_K     = 20
 MMR_LAMBDA      = 0.7
 
