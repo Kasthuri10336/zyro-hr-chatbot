@@ -82,12 +82,11 @@ def build_pipeline():
 
     # Vector store + hybrid retriever
     vectorstore        = FAISS.from_documents(chunks, embeddings)
-    semantic_retriever = vectorstore.as_retriever(
-        search_type="mmr",
-        search_kwargs={"k": RETRIEVER_K, "fetch_k": MMR_FETCH_K,
-                       "lambda_mult": MMR_LAMBDA},
+    
+    retriever = vectorstore.as_retriever(
+        search_type="similarity",
+        search_kwargs={"k": 10}
     )
-    retriever = semantic_retriever
     # LLM
     if LLM_PROVIDER == "groq":
         from langchain_groq import ChatGroq
